@@ -51,12 +51,12 @@ function renderTransactions() {
   $('#transactionTable').innerHTML = list.length
     ? list.map((x) => `
       <tr>
-        <td>${formatDate(x.date)}</td>
-        <td><strong>${esc(x.note)}</strong></td>
-        <td>${esc(x.category)}</td>
-        <td class="align-right"><span class="amount ${x.type === 'income' ? 'income' : 'expense'}">${x.type === 'income' ? '+' : '−'} ${rupiah(x.amount)}</span></td>
+        <td class="col-date">${formatDate(x.date)}</td>
+        <td class="col-note"><strong>${esc(x.note)}</strong></td>
+        <td class="col-category"><span class="category-chip">${esc(x.category)}</span></td>
+        <td class="col-amount align-right"><span class="amount ${x.type === 'income' ? 'income' : 'expense'}">${x.type === 'income' ? '+' : '−'} ${rupiah(x.amount)}</span></td>
       </tr>`).join('')
-    : '<tr><td colspan="4"><div class="empty">Tidak ada transaksi yang cocok.</div></td></tr>';
+    : '<tr class="empty-row"><td colspan="4"><div class="empty">Tidak ada transaksi yang cocok.</div></td></tr>';
 }
 
 async function loadData() {
@@ -70,7 +70,7 @@ async function loadData() {
   } catch (err) {
     $('#updatedLabel').textContent = 'Gagal memuat data laporan';
     $('#balanceNote').textContent = 'Pastikan data.json tersedia di repositori.';
-    $('#transactionTable').innerHTML = '<tr><td colspan="4"><div class="empty">Data kas belum dapat dimuat. Silakan coba muat ulang.</div></td></tr>';
+    $('#transactionTable').innerHTML = '<tr class="empty-row"><td colspan="4"><div class="empty">Data kas belum dapat dimuat. Silakan coba muat ulang.</div></td></tr>';
   }
 }
 
