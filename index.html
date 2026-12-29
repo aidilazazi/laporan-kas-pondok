@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Kas Pondok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <div class="title-row">
+          <h1>Kas Pondok</h1>
+          <span class="badge">Laporan publik</span>
+        </div>
+        <p class="updated" id="updatedLabel">Memuat data...</p>
+      </div>
+      <button class="refresh-button" id="refreshButton" type="button">↻ Muat ulang</button>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <p>Saldo kas saat ini</p>
+        <div class="balance" id="balanceValue">Rp0</div>
+        <small id="balanceNote">Memuat ringkasan kas...</small>
+      </div>
+      <b>✦</b>
+    </section>
+
+    <section class="stat-grid">
+      <article class="stat-card">
+        <div class="stat-icon green">↗</div>
+        <div>
+          <span>Total uang masuk</span>
+          <strong id="incomeValue">Rp0</strong>
+          <small id="incomeCount">0 transaksi</small>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon red">↘</div>
+        <div>
+          <span>Total uang keluar</span>
+          <strong id="expenseValue">Rp0</strong>
+          <small id="expenseCount">0 transaksi</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Riwayat transaksi</h2>
+          <p>Hanya menampilkan transaksi Kas Pondok (read-only).</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filter-row">
+          <button class="filter active" data-filter="all" type="button">Semua</button>
+          <button class="filter" data-filter="income" type="button">Masuk</button>
+          <button class="filter" data-filter="expense" type="button">Keluar</button>
+        </div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Cari keterangan atau kategori...">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Kategori</th>
+              <th class="align-right">Nominal</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable">
+            <tr><td colspan="4"><div class="empty">Memuat transaksi...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Halaman ini bersifat read-only dan hanya menampilkan saldo serta transaksi Kas Pondok.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

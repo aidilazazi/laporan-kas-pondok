@@ -1,0 +1,778 @@
+{
+  "title": "Kas Pondok",
+  "updated_at": "2026-12-29T13:28:43.892536+00:00",
+  "opening_balance": 370000,
+  "summary": {
+    "balance": 672500,
+    "income": 7068000,
+    "expense": 6765500,
+    "transaction_count": 109,
+    "income_count": 27,
+    "expense_count": 82
+  },
+  "transactions": [
+    {
+      "date": "2026-12-29",
+      "type": "expense",
+      "amount": 36000,
+      "category": "Lainnya",
+      "note": "hcl"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "income",
+      "amount": 1444000,
+      "category": "Pemasukan historis · Desember",
+      "note": "kas + denda · Sumber: Teks transaksi yang dikirim di chat · Waktu 19:17; kategori Others."
+    },
+    {
+      "date": "2026-12-28",
+      "type": "expense",
+      "amount": 30000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "fotocopy · Sumber: Teks transaksi yang dikirim di chat · Waktu 19:19; kategori Others."
+    },
+    {
+      "date": "2026-12-28",
+      "type": "expense",
+      "amount": 300000,
+      "category": "Pinjaman diberikan",
+      "note": "Pinjamkan kepada mubin"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "expense",
+      "amount": 500000,
+      "category": "Pinjaman diberikan",
+      "note": "Pinjamkan kepada mas alif"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "income",
+      "amount": 115000,
+      "category": "Pemasukan historis · Desember",
+      "note": "kas · Sumber: Teks transaksi yang dikirim di chat · Waktu 21:16; kategori Others."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "expense",
+      "amount": 34000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "semprotan · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:42; kategori Others."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "expense",
+      "amount": 12000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "soclin lantai · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:42; kategori Others."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "expense",
+      "amount": 14000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "kapur barus · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:43; kategori Others."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "expense",
+      "amount": 18000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "hcl · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:43; kategori Others."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "income",
+      "amount": 25000,
+      "category": "Pemasukan historis · Desember",
+      "note": "kas · Sumber: Teks transaksi yang dikirim di chat · Waktu 15:36; kategori Others."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "income",
+      "amount": 60000,
+      "category": "Pemasukan historis · Desember",
+      "note": "kas · Sumber: Teks transaksi yang dikirim di chat · Waktu 15:38; kategori Others."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "expense",
+      "amount": 108000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "tinta printer · Sumber: Teks transaksi yang dikirim di chat · Waktu 15:43; kategori Others."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "expense",
+      "amount": 10000,
+      "category": "Pengeluaran historis · Desember",
+      "note": "repan · Sumber: Teks transaksi yang dikirim di chat · Waktu 15:44; kategori Others."
+    },
+    {
+      "date": "2026-11-23",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · November",
+      "note": "konsumsi rapat · Sumber: Teks transaksi yang dikirim di chat · Waktu 20:10; kategori Others."
+    },
+    {
+      "date": "2026-11-21",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · November",
+      "note": "bumbu · Sumber: Teks transaksi yang dikirim di chat · Waktu 09:12; kategori Others."
+    },
+    {
+      "date": "2026-11-19",
+      "type": "expense",
+      "amount": 10000,
+      "category": "Pengeluaran historis · November",
+      "note": "arang · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:34; kategori Others."
+    },
+    {
+      "date": "2026-11-19",
+      "type": "expense",
+      "amount": 20000,
+      "category": "Pengeluaran historis · November",
+      "note": "gorengan (konsumsi kerja) · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:35; kategori Others."
+    },
+    {
+      "date": "2026-11-16",
+      "type": "expense",
+      "amount": 35000,
+      "category": "Pengeluaran historis · November",
+      "note": "Sepatu Clipper · Sumber: Teks transaksi yang dikirim di chat · Waktu 09:27; kategori Others."
+    },
+    {
+      "date": "2026-11-16",
+      "type": "expense",
+      "amount": 22000,
+      "category": "Pengeluaran historis · November",
+      "note": "kaca mata las · Sumber: Teks transaksi yang dikirim di chat · Waktu 20:38; kategori Others."
+    },
+    {
+      "date": "2026-11-16",
+      "type": "income",
+      "amount": 85000,
+      "category": "Pemasukan historis · November",
+      "note": "kas · Sumber: Teks transaksi yang dikirim di chat · Waktu 20:38; kategori Others."
+    },
+    {
+      "date": "2026-11-12",
+      "type": "expense",
+      "amount": 24000,
+      "category": "Pengeluaran historis · November",
+      "note": "pipa L · Sumber: Teks transaksi yang dikirim di chat · Waktu 11:23; kategori Others."
+    },
+    {
+      "date": "2026-11-12",
+      "type": "expense",
+      "amount": 10000,
+      "category": "Pengeluaran historis · November",
+      "note": "solasi hitam · Sumber: Teks transaksi yang dikirim di chat · Waktu 11:23; kategori Others."
+    },
+    {
+      "date": "2026-11-09",
+      "type": "expense",
+      "amount": 7000,
+      "category": "Pengeluaran historis · November",
+      "note": "langganan klik film · Sumber: Teks transaksi yang dikirim di chat · Waktu 18:54; kategori Others."
+    },
+    {
+      "date": "2026-11-08",
+      "type": "expense",
+      "amount": 33000,
+      "category": "Pengeluaran historis · November",
+      "note": "timah · Sumber: Teks transaksi yang dikirim di chat · Waktu 08:12; kategori Others."
+    },
+    {
+      "date": "2026-11-08",
+      "type": "expense",
+      "amount": 14000,
+      "category": "Pengeluaran historis · November",
+      "note": "gunting · Sumber: Teks transaksi yang dikirim di chat · Waktu 08:12; kategori Others."
+    },
+    {
+      "date": "2026-11-08",
+      "type": "income",
+      "amount": 485000,
+      "category": "Pemasukan historis · November",
+      "note": "kas · Sumber: Teks transaksi yang dikirim di chat · Waktu 23:24; kategori Others."
+    },
+    {
+      "date": "2026-11-08",
+      "type": "expense",
+      "amount": 200000,
+      "category": "Pengeluaran historis · November",
+      "note": "cable duct · Sumber: Teks transaksi yang dikirim di chat · Waktu 23:26; kategori Others."
+    },
+    {
+      "date": "2026-11-02",
+      "type": "expense",
+      "amount": 12000,
+      "category": "Pengeluaran historis · November",
+      "note": "solasi hitam · Sumber: Teks transaksi yang dikirim di chat · Waktu 19:19; kategori Others."
+    },
+    {
+      "date": "2026-10-31",
+      "type": "expense",
+      "amount": 100000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "jet pump · Sumber: Teks transaksi yang dikirim di chat · Waktu 16:28; kategori Others."
+    },
+    {
+      "date": "2026-10-28",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "mubin · Sumber: Teks transaksi yang dikirim di chat · Waktu 16:36; kategori Food & Drinks."
+    },
+    {
+      "date": "2026-10-28",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "konsumsi rapat (sempol) · Sumber: Teks transaksi yang dikirim di chat · Waktu 16:36; kategori Food & Drinks."
+    },
+    {
+      "date": "2026-10-21",
+      "type": "expense",
+      "amount": 5000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "print proposal · Sumber: Teks transaksi yang dikirim di chat · Waktu 14:30; kategori Others."
+    },
+    {
+      "date": "2026-10-19",
+      "type": "expense",
+      "amount": 18000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "solasi bening · Sumber: Teks transaksi yang dikirim di chat · Waktu 21:40; kategori Others."
+    },
+    {
+      "date": "2026-10-19",
+      "type": "expense",
+      "amount": 6000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "kertas f4 · Sumber: Teks transaksi yang dikirim di chat · Waktu 21:40; kategori Others."
+    },
+    {
+      "date": "2026-10-17",
+      "type": "expense",
+      "amount": 3000,
+      "category": "Pengeluaran historis · Oktober",
+      "note": "hutang beli kertas · Sumber: Teks transaksi yang dikirim di chat · Waktu 14:32; kategori Others."
+    },
+    {
+      "date": "2026-09-26",
+      "type": "income",
+      "amount": 120000,
+      "category": "Pemasukan historis · September",
+      "note": "KAS · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-17",
+      "type": "expense",
+      "amount": 60000,
+      "category": "Pengeluaran historis · September",
+      "note": "petasan · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-13",
+      "type": "income",
+      "amount": 250000,
+      "category": "Pemasukan historis · September",
+      "note": "kas · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-10",
+      "type": "expense",
+      "amount": 24000,
+      "category": "Pengeluaran historis · September",
+      "note": "buku · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-08",
+      "type": "expense",
+      "amount": 8000,
+      "category": "Pengeluaran historis · September",
+      "note": "konsumsi · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-07",
+      "type": "expense",
+      "amount": 84000,
+      "category": "Pengeluaran historis · September",
+      "note": "sapu · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-01",
+      "type": "income",
+      "amount": 290000,
+      "category": "Pemasukan historis · September",
+      "note": "kas · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-01",
+      "type": "expense",
+      "amount": 100000,
+      "category": "Pengeluaran historis · September",
+      "note": "las · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-09-01",
+      "type": "expense",
+      "amount": 73000,
+      "category": "Pengeluaran historis · September",
+      "note": "keset · Sumber: september.xlsx"
+    },
+    {
+      "date": "2026-08-24",
+      "type": "expense",
+      "amount": 16000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "buku izin keluar · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-23",
+      "type": "expense",
+      "amount": 12000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "solasi · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-21",
+      "type": "income",
+      "amount": 40000,
+      "category": "Pemasukan historis · Agustus",
+      "note": "kas · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-21",
+      "type": "expense",
+      "amount": 12000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "foto copy surat izin · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-17",
+      "type": "expense",
+      "amount": 200000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "mubin · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-17",
+      "type": "expense",
+      "amount": 14000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "konsumsi lembur · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-14",
+      "type": "expense",
+      "amount": 150000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "qiroah · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-07",
+      "type": "expense",
+      "amount": 180000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "stample · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-06",
+      "type": "expense",
+      "amount": 11500,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "tinta stample · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-04",
+      "type": "expense",
+      "amount": 45000,
+      "category": "Pengeluaran historis · Agustus",
+      "note": "repan · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-08-04",
+      "type": "income",
+      "amount": 13000,
+      "category": "Pemasukan historis · Agustus",
+      "note": "kesehatan · Sumber: agustus.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "income",
+      "amount": 32500,
+      "category": "Pemasukan historis · Juni",
+      "note": "pendidikan · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "income",
+      "amount": 62500,
+      "category": "Pemasukan historis · Juni",
+      "note": "kebersihan · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "komponen amphli · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "income",
+      "amount": 40000,
+      "category": "Pemasukan historis · Juni",
+      "note": "keamanan · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "memeriksakan Aam · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "income",
+      "amount": 165000,
+      "category": "Pemasukan historis · Juni",
+      "note": "kas · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "expense",
+      "amount": 75000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "print 3x · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "income",
+      "amount": 50000,
+      "category": "Pemasukan historis · Juni",
+      "note": "kas · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "expense",
+      "amount": 50000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "solder · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-30",
+      "type": "expense",
+      "amount": 8000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "print · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-19",
+      "type": "expense",
+      "amount": 20000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "baterai · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-16",
+      "type": "expense",
+      "amount": 5000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "solasi kabel · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-14",
+      "type": "expense",
+      "amount": 125000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "tong besar · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": "2026-06-13",
+      "type": "expense",
+      "amount": 200000,
+      "category": "Pengeluaran historis · Juni",
+      "note": "speaker 2 + power · Sumber: juni 2026.xlsx"
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 53000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "HCL + Gembok · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 50000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 30000,
+      "category": "Pemasukan historis · Juli",
+      "note": "pendidikan · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 90000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 15000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "print proposal · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 101500,
+      "category": "Pengeluaran historis · Juli",
+      "note": "konsumsi ORPESAN · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 5000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 28000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "sekrup · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 100000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "speaker · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 95000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 25000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 3015000,
+      "category": "Pemasukan historis · Juli",
+      "note": "proposal · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 130000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "banner pembukaan ORPESAN · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 355500,
+      "category": "Pengeluaran historis · Juli",
+      "note": "konsumsi · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 36000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "piring plastik · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 400000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "pick up · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 20000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "infaq maulana ishaq · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 36000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "HCL x2 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 30000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "dynabold x3 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 300000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "tong sampah x3 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 30000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "sikat x2 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 33000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "sapu taman x3 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 75000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "pot hitam 17 x30 · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 176000,
+      "category": "Pemasukan historis · Juli",
+      "note": "sisa lomba MADIN · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 170000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 100000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "kipas ampli · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 341000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "hadiah lomba · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 18000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "solasi bening · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 12000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "kertas kado · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 150000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "mic · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 118000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "banner penutupan lomba · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 60000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "kurangan hadiah lomba · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 35000,
+      "category": "Pemasukan historis · Juli",
+      "note": "kas · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 250000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "baterai mic · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 100000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "pigura · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 150000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "qiroah · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 200000,
+      "category": "Pengeluaran historis · Juli",
+      "note": "rak sepatu · Sumber: juli.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "income",
+      "amount": 100000,
+      "category": "Pemasukan historis · September",
+      "note": "sisa lomba · Sumber: september.xlsx · Tanggal tidak tercantum pada file sumber."
+    },
+    {
+      "date": null,
+      "type": "expense",
+      "amount": 170000,
+      "category": "Pengeluaran historis · September",
+      "note": "perbaikan sound · Sumber: september.xlsx · Tanggal tidak tercantum pada file sumber."
+    }
+  ]
+}
