@@ -264,6 +264,28 @@ body {
   flex-wrap: wrap;
 }
 
+.export-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+a.refresh-button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.excel-button {
+  border-color: #b9ded0;
+  background: var(--pale);
+  color: var(--dark);
+}
+
+.excel-button:hover {
+  background: #d3eee2;
+}
+
 .panel-heading h2 {
   font: 700 16px 'Plus Jakarta Sans', sans-serif;
   margin: 0;
