@@ -1,26 +1,274 @@
-let data={transactions:[],loans:[],opening_balance:0}, filter='all', account=localStorage.getItem('kas-pondok-account')||'pondok';
-const $=s=>document.querySelector(s), rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0), today=()=>new Date().toISOString().slice(0,10);
-const accountName=()=>account==='pondok'?'Kas Pondok':'Keuangan Pribadi';
-const date=s=>s?new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(new Date(s+'T00:00:00')):'Tanggal tidak tersedia';
-const esc=s=>String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c]));
-async function api(path, options={}){let response=await fetch(path,{headers:{'Content-Type':'application/json'},...options});if(!response.ok)throw new Error((await response.json()).error||'Gagal menyimpan data');return response.json()}
-async function refresh(){data=await api('/api/data?account='+account);render()}
-async function downloadBackup(){let response=await fetch('/api/backup');if(!response.ok)throw new Error('Backup gagal dibuat');let blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`backup-kas-pondok-${new Date().toISOString().slice(0,10)}.json`;link.click();URL.revokeObjectURL(url);toast('Backup berhasil diunduh')}
-async function restoreBackup(file){try{let backup=JSON.parse(await file.text());if(!confirm('Pulihkan backup ini? Data yang sekarang tersimpan akan digantikan oleh isi backup.'))return;let result=await api('/api/restore',{method:'POST',body:JSON.stringify(backup)});await refresh();toast(`Backup dipulihkan: ${result.transactions} transaksi`)}catch(error){toast(error.message||'Backup tidak dapat dipulihkan')}}
-function totals(){return data.transactions.reduce((a,x)=>(x.type==='income'?a.income+=+x.amount:a.expense+=+x.amount,a),{income:0,expense:0})}
-function render(){let t=totals(),active=data.loans.filter(x=>x.status==='open'),balance=data.opening_balance+t.income-t.expense;$('#brandName').textContent=accountName();$('#balanceValue').textContent=rupiah(balance);$('#incomeValue').textContent=rupiah(t.income);$('#expenseValue').textContent=rupiah(t.expense);$('#incomeCount').textContent=`${data.transactions.filter(x=>x.type==='income').length} transaksi`;$(`#expenseCount`).textContent=`${data.transactions.filter(x=>x.type==='expense').length} transaksi`;$('#loanValue').textContent=rupiah(active.reduce((s,x)=>s+x.remaining,0));$('#loanCount').textContent=`${active.length} pinjaman`;$('#balanceNote').textContent=data.transactions.length?`Saldo awal ${rupiah(data.opening_balance)} · ${data.transactions.length} transaksi tercatat`:'Belum ada transaksi tercatat';recent();transactions();loans();activeLoans()}
-function transactionHTML(x){return `<div class="transaction-item"><div class="transaction-icon ${x.type}">${x.type==='income'?'↗':'↘'}</div><div class="transaction-meta"><strong>${esc(x.note)}</strong><small>${date(x.date)} · ${esc(x.category)}</small></div><span class="amount ${x.type}">${x.type==='income'?'+':'−'} ${rupiah(x.amount)}</span></div>`}
-function recent(){let a=[...data.transactions].sort((x,y)=>(y.date||'').localeCompare(x.date||'')).slice(0,5);$('#recentTransactions').innerHTML=a.length?a.map(transactionHTML).join(''):'<div class="empty">Belum ada transaksi. Yuk catat yang pertama.</div>'}
-function activeLoans(){let a=data.loans.filter(x=>x.status==='open').slice(0,4);$('#activeLoans').innerHTML=a.length?a.map(x=>`<div class="loan-mini"><div class="loan-avatar">${esc(x.name).slice(0,2).toUpperCase()}</div><div class="loan-mini-info"><strong>${esc(x.name)}</strong><small>${x.kind==='lent'?'Dipinjamkan':'Dipinjam'} · ${date(x.date)}</small></div><b>${rupiah(x.remaining)}</b></div>`).join(''):'<div class="empty">Tidak ada pinjaman aktif.</div>'}
-function transactions(){let a=[...data.transactions].sort((x,y)=>(y.date||'').localeCompare(x.date||''));if(filter!=='all')a=a.filter(x=>x.type===filter);$('#transactionTable').innerHTML=a.length?a.map(x=>`<tr><td>${date(x.date)}</td><td><strong>${esc(x.note)}</strong></td><td>${esc(x.category)}</td><td class="align-right"><span class="amount ${x.type}">${x.type==='income'?'+':'−'} ${rupiah(x.amount)}</span></td><td class="align-right"><div class="row-actions"><button class="row-action" data-edit="${x.id}">Edit</button><button class="row-action danger" data-del="${x.id}">Hapus</button></div></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">Belum ada transaksi pada filter ini.</div></td></tr>'}
-function loans(){let a=data.loans,l=a.filter(x=>x.kind==='lent').reduce((s,x)=>s+x.amount,0),b=a.filter(x=>x.kind==='borrowed').reduce((s,x)=>s+x.amount,0),u=a.filter(x=>x.status==='open').reduce((s,x)=>s+x.remaining,0);$('#lentTotal').textContent=rupiah(l);$('#borrowedTotal').textContent=rupiah(b);$('#unpaidTotal').textContent=rupiah(u);$('#loanTable').innerHTML=a.length?[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(x=>`<tr><td><strong>${esc(x.name)}</strong><br><small>${esc(x.note||'—')}</small></td><td><span class="pill ${x.kind}">${x.kind==='lent'?'Kas meminjamkan':'Kas meminjam'}</span></td><td>${date(x.date)}</td><td><span class="pill ${x.status}">${x.status==='open'?'Belum lunas':'Lunas'}</span></td><td class="align-right"><strong>${rupiah(x.remaining)}</strong></td><td class="align-right">${x.status==='open'?`<button class="row-action" data-repay="${x.id}">Catat pelunasan</button>`:''}</td></tr>`).join(''):'<tr><td colspan="6"><div class="empty">Belum ada pinjaman tercatat.</div></td></tr>'}
-function modal(type,item=null){let content=type==='transaction'?`<h2>${item?'Edit transaksi':'Catat transaksi'}</h2><p>${item?'Perbarui data transaksi yang dipilih.':'Tambahkan uang masuk atau uang keluar ke kas pondok.'}</p><form class="form-grid" id="transactionForm" data-edit-id="${item?.id||''}"><div class="form-row"><div class="field"><label>Jenis transaksi</label><select name="type"><option value="income" ${item?.type==='income'?'selected':''}>Uang masuk</option><option value="expense" ${item?.type==='expense'?'selected':''}>Uang keluar</option></select></div><div class="field"><label>Tanggal</label><input type="date" name="date" value="${item?.date||today()}" required></div></div><div class="form-row"><div class="field"><label>Nominal</label><input type="number" name="amount" min="1" value="${item?.amount||''}" required></div><div class="field"><label>Kategori</label><select name="category"><option ${item?.category==='Kas rutin'?'selected':''}>Kas rutin</option><option ${item?.category==='Sumbangan'?'selected':''}>Sumbangan</option><option ${item?.category==='Konsumsi'?'selected':''}>Konsumsi</option><option ${item?.category==='Operasional'?'selected':''}>Operasional</option><option ${item&& !['Kas rutin','Sumbangan','Konsumsi','Operasional'].includes(item.category)?'selected':''}>Lainnya</option></select></div></div><div class="field"><label>Keterangan</label><input name="note" value="${esc(item?.note||'')}" placeholder="Contoh: Iuran santri bulan Desember" required></div><button class="primary-button modal-submit">${item?'Simpan perubahan':'Simpan transaksi'}</button></form>`:`<h2>Catat pinjaman</h2><p>Pilih apakah kas meminjamkan atau sedang meminjam uang.</p><form class="form-grid" id="loanForm"><div class="field"><label>Jenis pinjaman</label><select name="kind"><option value="lent">Kas meminjamkan uang</option><option value="borrowed">Kas meminjam uang</option></select></div><div class="form-row"><div class="field"><label>Nama orang / pihak</label><input name="name" required></div><div class="field"><label>Tanggal</label><input type="date" name="date" value="${today()}" required></div></div><div class="field"><label>Nominal</label><input type="number" name="amount" min="1" required></div><div class="field"><label>Keterangan (opsional)</label><input name="note"></div><button class="primary-button modal-submit">Simpan pinjaman</button></form>`;$('#modalContent').innerHTML=content;$('#modalBackdrop').classList.add('open')}
-function close(){ $('#modalBackdrop').classList.remove('open') }function toast(s){let x=$('#toast');x.textContent=s;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
-function section(n){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active-section'));$(`#${n}Section`).classList.add('active-section');document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.section===n));$('#pageTitle').textContent=n==='dashboard'?'Ringkasan kas':n==='transactions'?'Transaksi':'Pinjaman'}
-$('#todayLabel').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-document.addEventListener('click',async e=>{let selected=e.target.closest('[data-account]');if(selected&&selected.dataset.account!==account){account=selected.dataset.account;localStorage.setItem('kas-pondok-account',account);document.querySelectorAll('.account-option').forEach(x=>x.classList.toggle('active',x.dataset.account===account));filter='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));await refresh();return}let s=e.target.closest('[data-section]');if(s){section(s.dataset.section);return}if(e.target.closest('#quickAdd')||e.target.closest('#transactionAdd'))modal('transaction');if(e.target.closest('#loanAdd'))modal('loan');if(e.target.closest('#closeModal')||e.target==$('#modalBackdrop'))close();let f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===f));transactions()}let edit=e.target.closest('[data-edit]');if(edit){let item=data.transactions.find(x=>x.id===edit.dataset.edit);if(item)modal('transaction',item)}let d=e.target.closest('[data-del]');if(d&&confirm('Hapus transaksi ini?')){await api('/api/transactions/'+d.dataset.del,{method:'DELETE'});await refresh();toast('Transaksi dihapus')}let r=e.target.closest('[data-repay]');if(r){let x=data.loans.find(a=>a.id===r.dataset.repay),v=prompt(`Masukkan pelunasan (sisa ${rupiah(x.remaining)})`,x.remaining);if(v&&+v>0&&+v<=x.remaining){await api('/api/loans/'+x.id+'/repay',{method:'POST',body:JSON.stringify({amount:+v,date:today(),account})});await refresh();toast('Pelunasan berhasil dicatat')}}});
-document.addEventListener('submit',async e=>{if(e.target.id==='transactionForm'){e.preventDefault();let f=new FormData(e.target),body={type:f.get('type'),date:f.get('date'),amount:+f.get('amount'),category:f.get('category'),note:f.get('note'),account},editId=e.target.dataset.editId;if(editId)await api('/api/transactions/'+editId,{method:'PUT',body:JSON.stringify(body)});else await api('/api/transactions',{method:'POST',body:JSON.stringify(body)});close();await refresh();toast(editId?'Transaksi berhasil diperbarui':'Transaksi berhasil disimpan')}if(e.target.id==='loanForm'){e.preventDefault();let f=new FormData(e.target);await api('/api/loans',{method:'POST',body:JSON.stringify({kind:f.get('kind'),date:f.get('date'),amount:+f.get('amount'),name:f.get('name'),note:f.get('note'),account})});close();await refresh();toast('Pinjaman berhasil disimpan')}});
-$('#backupButton').addEventListener('click',()=>downloadBackup().catch(error=>toast(error.message)));
-$('#restoreButton').addEventListener('click',()=>$('#restoreInput').click());
-$('#restoreInput').addEventListener('change',e=>{if(e.target.files[0])restoreBackup(e.target.files[0]);e.target.value=''});
-refresh().catch(()=>{$('#balanceNote').textContent='Jalankan server.py untuk terhubung ke database'})
+const Charts = window.FinanceCharts;
+
+let report = { opening_balance: 0, summary: null, transactions: [], updated_at: null };
+let analyticsPeriod = 'all';
+
+function defaultFilters() {
+  return {
+    type: 'all',
+    search: '',
+    category: '',
+    month: '',
+    dateFrom: '',
+    dateTo: '',
+    sort: 'date-desc',
+  };
+}
+
+let filters = defaultFilters();
+
+const $ = (s) => document.querySelector(s);
+const rupiah = (n) => new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+}).format(Number(n) || 0);
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>'"]/g, (c) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  "'": '&#039;',
+  '"': '&quot;',
+}[c]));
+
+const formatDate = (s) => (s
+  ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${s}T00:00:00`))
+  : 'Tanggal tidak tersedia');
+
+const formatUpdated = (iso) => {
+  if (!iso) return 'Belum tersedia';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'Belum tersedia';
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(d);
+};
+
+function renderSummary() {
+  const txs = report.transactions || [];
+  const income = txs.filter((x) => x.type === 'income');
+  const expense = txs.filter((x) => x.type === 'expense');
+  const incomeTotal = report.summary ? report.summary.income : income.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const expenseTotal = report.summary ? report.summary.expense : expense.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const opening = Number(report.opening_balance || 0);
+  const balance = report.summary ? report.summary.balance : opening + incomeTotal - expenseTotal;
+
+  $('#balanceValue').textContent = rupiah(balance);
+  $('#incomeValue').textContent = rupiah(incomeTotal);
+  $('#expenseValue').textContent = rupiah(expenseTotal);
+  $('#incomeCount').textContent = `${income.length} transaksi`;
+  $('#expenseCount').textContent = `${expense.length} transaksi`;
+  $('#balanceNote').textContent = txs.length
+    ? `Saldo awal ${rupiah(opening)} · ${txs.length} transaksi tercatat`
+    : 'Belum ada transaksi tercatat';
+  $('#updatedLabel').textContent = `Terakhir diperbarui: ${formatUpdated(report.updated_at)}`;
+}
+
+function renderAnalytics() {
+  const txs = report.transactions || [];
+  const months = Charts.availableMonths(txs);
+  const periodSel = $('#analyticsPeriod');
+  if (periodSel) {
+    const valid = ['all', '3m', '6m', '12m', ...months];
+    if (!valid.includes(analyticsPeriod)) analyticsPeriod = 'all';
+    periodSel.innerHTML = [
+      '<option value="all">Semua waktu</option>',
+      '<option value="3m">3 bulan terakhir</option>',
+      '<option value="6m">6 bulan terakhir</option>',
+      '<option value="12m">12 bulan terakhir</option>',
+      ...months.map((m) => `<option value="${m}">${esc(Charts.monthLabel(m))}</option>`),
+    ].join('');
+    periodSel.value = analyticsPeriod;
+  }
+
+  const analytics = Charts.computeAnalytics(txs, report.opening_balance, {
+    period: analyticsPeriod,
+    groupHistorical: true,
+  });
+  Charts.renderCashflowChart($('#cashflowChart'), analytics.monthly);
+  Charts.renderBalanceTrendChart($('#balanceChart'), analytics.monthly);
+  Charts.renderCategoryChart($('#categoryChart'), analytics.expenseCategories, 'Belum ada pengeluaran pada periode ini.');
+  const subtitle = $('#categorySubtitle');
+  if (subtitle) {
+    const periodText = /^\d{4}-\d{2}$/.test(analyticsPeriod)
+      ? Charts.monthLabel(analyticsPeriod, 'long')
+      : analyticsPeriod === 'all'
+        ? 'Semua waktu'
+        : `${analyticsPeriod.slice(0, -1)} bulan terakhir`;
+    subtitle.textContent = `${periodText} · Total keluar ${rupiah(analytics.totals.expense)}`;
+  }
+}
+
+function renderFilterOptions() {
+  const txs = report.transactions || [];
+  const catSel = $('#categoryFilter');
+  const monthSel = $('#monthFilter');
+  if (catSel) {
+    const cats = [...new Set(txs.map((t) => t.category || 'Lainnya'))].sort((a, b) => a.localeCompare(b, 'id'));
+    if (filters.category && !cats.includes(filters.category)) filters.category = '';
+    catSel.innerHTML = '<option value="">Semua kategori</option>' +
+      cats.map((c) => `<option value="${esc(c)}" ${c === filters.category ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  }
+  if (monthSel) {
+    const months = Charts.availableMonths(txs);
+    if (filters.month && !months.includes(filters.month)) filters.month = '';
+    monthSel.innerHTML = '<option value="">Semua waktu</option>' +
+      months.map((m) => `<option value="${m}" ${m === filters.month ? 'selected' : ''}>${esc(Charts.monthLabel(m))}</option>`).join('');
+  }
+  const searchEl = $('#searchInput');
+  if (searchEl && searchEl.value !== filters.search) searchEl.value = filters.search;
+  const fromEl = $('#dateFrom');
+  if (fromEl && fromEl.value !== filters.dateFrom) fromEl.value = filters.dateFrom;
+  const toEl = $('#dateTo');
+  if (toEl && toEl.value !== filters.dateTo) toEl.value = filters.dateTo;
+  const sortEl = $('#sortFilter');
+  if (sortEl && sortEl.value !== filters.sort) sortEl.value = filters.sort;
+  document.querySelectorAll('.filter').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.filter === filters.type);
+  });
+}
+
+function getFilteredTransactions() {
+  const q = filters.search.trim().toLowerCase();
+  const list = (report.transactions || []).filter((x) => {
+    if (filters.type !== 'all' && x.type !== filters.type) return false;
+    if (filters.category && (x.category || 'Lainnya') !== filters.category) return false;
+    if (filters.month && Charts.monthKey(x.date) !== filters.month) return false;
+    if (filters.dateFrom && (!x.date || x.date < filters.dateFrom)) return false;
+    if (filters.dateTo && (!x.date || x.date > filters.dateTo)) return false;
+    if (q && !`${x.note || ''} ${x.category || ''}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (filters.sort === 'date-asc') return (a.date || '').localeCompare(b.date || '');
+    if (filters.sort === 'amount-desc') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+    if (filters.sort === 'amount-asc') return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+    return (b.date || '').localeCompare(a.date || '');
+  });
+  return list;
+}
+
+function renderTransactions() {
+  renderFilterOptions();
+  const list = getFilteredTransactions();
+  const sumIn = list.reduce((s, x) => s + (x.type === 'income' ? Number(x.amount) || 0 : 0), 0);
+  const sumOut = list.reduce((s, x) => s + (x.type === 'expense' ? Number(x.amount) || 0 : 0), 0);
+  const net = sumIn - sumOut;
+
+  const summaryEl = $('#filterSummary');
+  if (summaryEl) {
+    summaryEl.innerHTML = `
+      <span>Menampilkan <strong>${list.length}</strong> transaksi</span>
+      <span class="sum-in">Masuk: <strong>${rupiah(sumIn)}</strong></span>
+      <span class="sum-out">Keluar: <strong>${rupiah(sumOut)}</strong></span>
+      <span>Selisih: <strong>${net >= 0 ? '+' : '−'} ${rupiah(Math.abs(net))}</strong></span>`;
+  }
+
+  $('#transactionTable').innerHTML = list.length
+    ? list.map((x) => `
+      <tr>
+        <td class="col-date">${formatDate(x.date)}</td>
+        <td class="col-note"><strong>${esc(x.note)}</strong></td>
+        <td class="col-category"><span class="category-chip">${esc(x.category)}</span></td>
+        <td class="col-amount align-right"><span class="amount ${x.type === 'income' ? 'income' : 'expense'}">${x.type === 'income' ? '+' : '−'} ${rupiah(x.amount)}</span></td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="4"><div class="empty">Tidak ada transaksi yang cocok.</div></td></tr>';
+}
+
+function exportCSV() {
+  const list = getFilteredTransactions();
+  if (!list.length) return;
+  const headers = ['Tanggal', 'Jenis', 'Keterangan', 'Kategori', 'Nominal'];
+  const rows = list.map((x) => [
+    x.date || '',
+    x.type === 'income' ? 'Masuk' : 'Keluar',
+    x.note || '',
+    x.category || '',
+    Number(x.amount) || 0,
+  ]);
+  const today = new Date().toISOString().slice(0, 10);
+  Charts.downloadCSV(`laporan-kas-pondok-${today}.csv`, headers, rows);
+}
+
+async function loadData() {
+  $('#updatedLabel').textContent = 'Memuat data terbaru...';
+  try {
+    const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Gagal memuat data laporan');
+    report = await res.json();
+    renderSummary();
+    renderAnalytics();
+    renderTransactions();
+  } catch {
+    $('#updatedLabel').textContent = 'Gagal memuat data laporan';
+    $('#balanceNote').textContent = 'Pastikan data.json tersedia di repositori.';
+    $('#cashflowChart').innerHTML = '<div class="chart-empty">Grafik belum dapat dimuat.</div>';
+    $('#balanceChart').innerHTML = '<div class="chart-empty">Grafik belum dapat dimuat.</div>';
+    $('#categoryChart').innerHTML = '<div class="chart-empty">Grafik belum dapat dimuat.</div>';
+    $('#transactionTable').innerHTML = '<tr class="empty-row"><td colspan="4"><div class="empty">Data kas belum dapat dimuat. Silakan coba muat ulang.</div></td></tr>';
+  }
+}
+
+$('#todayLabel').textContent = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date());
+
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-filter]');
+  if (f) {
+    filters.type = f.dataset.filter;
+    renderTransactions();
+  }
+});
+
+$('#searchInput')?.addEventListener('input', (e) => {
+  filters.search = e.target.value;
+  renderTransactions();
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'analyticsPeriod') {
+    analyticsPeriod = e.target.value;
+    renderAnalytics();
+  } else if (e.target.id === 'categoryFilter') {
+    filters.category = e.target.value;
+    renderTransactions();
+  } else if (e.target.id === 'monthFilter') {
+    filters.month = e.target.value;
+    if (filters.month) {
+      filters.dateFrom = '';
+      filters.dateTo = '';
+    }
+    renderTransactions();
+  } else if (e.target.id === 'sortFilter') {
+    filters.sort = e.target.value;
+    renderTransactions();
+  } else if (e.target.id === 'dateFrom') {
+    filters.dateFrom = e.target.value;
+    if (filters.dateFrom) filters.month = '';
+    renderTransactions();
+  } else if (e.target.id === 'dateTo') {
+    filters.dateTo = e.target.value;
+    if (filters.dateTo) filters.month = '';
+    renderTransactions();
+  }
+});
+
+$('#resetFilters')?.addEventListener('click', () => {
+  filters = defaultFilters();
+  renderTransactions();
+});
+
+$('#exportCsvButton')?.addEventListener('click', () => exportCSV());
+$('#refreshButton')?.addEventListener('click', () => loadData());
+
+loadData();
