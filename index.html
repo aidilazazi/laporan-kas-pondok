@@ -1,23 +1,384 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kas Pondok — Keuangan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengelola Uang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar"><div class="brand"><span class="brand-mark">K</span><div><strong id="brandName">Kas Pondok</strong><small>Catatan keuangan</small></div></div><div class="account-switcher"><span class="switcher-label">Ruang keuangan</span><button class="account-option active" data-account="pondok"><span>🏫</span>Kas Pondok</button><button class="account-option" data-account="pribadi"><span>👤</span>Keuangan Pribadi</button></div><nav>
-    <button class="nav-item active" data-section="dashboard"><span>⌂</span>Ringkasan</button><button class="nav-item" data-section="transactions"><span>↕</span>Transaksi</button><button class="nav-item" data-section="loans"><span>↔</span>Pinjaman</button>
-  </nav><div class="backup-box"><span class="switcher-label">Keamanan data</span><button class="backup-button" id="backupButton">↓ Backup data</button><button class="backup-button" id="restoreButton">↑ Pulihkan backup</button><input type="file" id="restoreInput" accept="application/json,.json" hidden></div><div class="sidebar-bottom"><i></i>Data tersimpan di perangkat ini</div></aside>
-  <main class="main-content"><header class="topbar"><div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Ringkasan kas</h1></div><button class="primary-button" id="quickAdd">＋ Catat transaksi</button></header>
-  <section class="section active-section" id="dashboardSection"><div class="hero-card"><div><p>Saldo kas saat ini</p><div class="balance" id="balanceValue">Rp0</div><small id="balanceNote">Belum ada transaksi tercatat</small></div><b>✦</b></div>
-  <div class="stat-grid"><article class="stat-card"><div class="stat-icon green">↗</div><div><span>Uang masuk</span><strong id="incomeValue">Rp0</strong><small id="incomeCount">0 transaksi</small></div></article><article class="stat-card"><div class="stat-icon red">↘</div><div><span>Uang keluar</span><strong id="expenseValue">Rp0</strong><small id="expenseCount">0 transaksi</small></div></article><article class="stat-card"><div class="stat-icon blue">↔</div><div><span>Pinjaman aktif</span><strong id="loanValue">Rp0</strong><small id="loanCount">0 pinjaman</small></div></article></div>
-  <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h2>Transaksi terbaru</h2><p>Aktivitas kas yang terakhir dicatat</p></div><button class="text-button" data-section="transactions">Lihat semua →</button></div><div id="recentTransactions"></div></article><article class="panel"><div class="panel-heading"><div><h2>Pinjaman aktif</h2><p>Yang perlu dipantau</p></div><button class="text-button" data-section="loans">Kelola →</button></div><div id="activeLoans"></div></article></div></section>
-  <section class="section" id="transactionsSection"><div class="section-toolbar"><div><h2>Semua transaksi</h2><p>Catat dan pantau uang masuk serta keluar.</p></div><button class="primary-button" id="transactionAdd">＋ Tambah transaksi</button></div><div class="filter-row"><button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="income">Masuk</button><button class="filter" data-filter="expense">Keluar</button></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="align-right">Nominal</th><th></th></tr></thead><tbody id="transactionTable"></tbody></table></div></div></section>
-  <section class="section" id="loansSection"><div class="section-toolbar"><div><h2>Pinjaman</h2><p>Catat kas yang dipinjamkan maupun kas yang dipinjam.</p></div><button class="primary-button" id="loanAdd">＋ Catat pinjaman</button></div><div class="loan-summary"><div><span>Total uang dipinjamkan</span><strong id="lentTotal">Rp0</strong></div><div><span>Total uang dipinjam</span><strong id="borrowedTotal">Rp0</strong></div><div><span>Belum lunas</span><strong id="unpaidTotal">Rp0</strong></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Tanggal</th><th>Status</th><th class="align-right">Sisa</th><th></th></tr></thead><tbody id="loanTable"></tbody></table></div></div></section>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">P</span>
+      <div>
+        <strong id="brandName">Pengelola Uang</strong>
+        <small>Catatan keuangan</small>
+      </div>
+    </div>
+
+    <div class="account-switcher">
+      <span class="switcher-label">Ruang keuangan</span>
+      <button class="account-option active" data-account="pondok" type="button"><span>🏫</span>Kas Pondok</button>
+      <button class="account-option" data-account="pribadi" type="button"><span>👤</span>Keuangan Pribadi</button>
+    </div>
+
+    <nav>
+      <button class="nav-item active" data-section="dashboard" type="button"><span>⌂</span>Ringkasan</button>
+      <button class="nav-item" data-section="transactions" type="button"><span>↕</span>Transaksi</button>
+      <button class="nav-item" data-section="analytics" type="button"><span>◔</span>Analitik</button>
+      <button class="nav-item" data-section="planning" type="button"><span>◷</span>Rencana <em class="nav-badge" id="planningBadge" hidden>0</em></button>
+      <button class="nav-item" data-section="loans" type="button"><span>↔</span>Pinjaman</button>
+    </nav>
+
+    <div class="backup-box">
+      <span class="switcher-label">Keamanan data</span>
+      <button class="backup-button" id="backupButton" type="button">↓ Backup data</button>
+      <button class="backup-button" id="restoreButton" type="button">↑ Pulihkan backup</button>
+      <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="backup-box publish-box">
+      <span class="switcher-label">Publikasi Kas Pondok</span>
+      <small class="publish-status" id="publishStatus">Memeriksa status...</small>
+      <button class="backup-button" id="publishButton" type="button">↻ Sync ke GitHub</button>
+    </div>
+
+    <div class="sidebar-bottom"><i></i>Data tersimpan di perangkat ini</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <p class="account-context" id="accountContext"></p>
+        <h1 id="pageTitle">Ringkasan kas</h1>
+      </div>
+      <button class="primary-button" id="quickAdd" data-action="transaction" type="button">＋ Catat transaksi</button>
+    </header>
+
+    <section class="section active-section" id="dashboardSection">
+      <div class="hero-card">
+        <div>
+          <p>Saldo total saat ini</p>
+          <div class="balance" id="balanceValue">Rp0</div>
+          <small id="balanceNote">Belum ada transaksi tercatat</small>
+        </div>
+
+      </div>
+
+      <div class="wallets-section">
+        <div class="wallets-header">
+          <h2>Dompet &amp; saldo</h2>
+          <div class="wallets-actions">
+            <button class="chip-button" id="addWalletBtn" type="button">＋ Dompet</button>
+            <button class="chip-button" id="transferBtn" type="button">⇄ Transfer</button>
+          </div>
+        </div>
+        <div class="wallet-grid" id="walletGrid"></div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-icon green">↗</div>
+          <div>
+            <span>Uang masuk</span>
+            <strong id="incomeValue">Rp0</strong>
+            <small id="incomeCount">0 transaksi</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon red">↘</div>
+          <div>
+            <span>Uang keluar</span>
+            <strong id="expenseValue">Rp0</strong>
+            <small id="expenseCount">0 transaksi</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">↔</div>
+          <div>
+            <span>Pinjaman aktif</span>
+            <strong id="loanValue">Rp0</strong>
+            <small id="loanCount">0 pinjaman</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="alert-strip" id="dashboardAlerts" hidden></div>
+
+      <article class="panel chart-preview-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Arus kas 6 bulan terakhir</h2>
+            <p>Perbandingan uang masuk dan keluar per bulan</p>
+          </div>
+          <button class="text-button" data-section="analytics" type="button">Lihat analitik →</button>
+        </div>
+        <div id="dashboardCashflowChart"></div>
+      </article>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Transaksi terbaru</h2>
+              <p>Aktivitas yang terakhir dicatat</p>
+            </div>
+            <button class="text-button" data-section="transactions" type="button">Lihat semua →</button>
+          </div>
+          <div id="recentTransactions"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Pinjaman aktif</h2>
+              <p>Yang perlu dipantau</p>
+            </div>
+            <button class="text-button" data-section="loans" type="button">Kelola →</button>
+          </div>
+          <div id="activeLoans"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="transactionsSection">
+      <div class="section-toolbar">
+        <div>
+          <h2>Semua transaksi</h2>
+          <p>Cari, filter kategori/dompet/periode, dan ekspor ke Excel atau CSV.</p>
+        </div>
+        <div class="export-actions">
+          <button class="secondary-button excel-button" id="exportExcelButton" type="button">↓ Ekspor Excel</button>
+          <button class="secondary-button" id="exportCsvButton" type="button">↓ Ekspor CSV</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <button class="filter active" data-filter="all" type="button">Semua</button>
+          <button class="filter" data-filter="income" type="button">Masuk</button>
+          <button class="filter" data-filter="expense" type="button">Keluar</button>
+          <button class="filter" data-filter="transfer" type="button">Transfer</button>
+        </div>
+
+        <div class="filter-grid">
+          <input class="control-input search-wide" id="txSearch" type="search" placeholder="Cari keterangan, kategori, atau dompet...">
+          <select class="control-input" id="txCategoryFilter">
+            <option value="">Semua kategori</option>
+          </select>
+          <select class="control-input" id="txWalletFilter">
+            <option value="">Semua dompet</option>
+          </select>
+          <select class="control-input" id="txMonthFilter">
+            <option value="">Semua waktu</option>
+          </select>
+          <select class="control-input" id="txSortFilter">
+            <option value="date-desc">Terbaru</option>
+            <option value="date-asc">Terlama</option>
+            <option value="amount-desc">Nominal terbesar</option>
+            <option value="amount-asc">Nominal terkecil</option>
+          </select>
+        </div>
+
+        <div class="date-range-row">
+          <label class="range-field">
+            <span>Dari</span>
+            <input class="control-input" id="txDateFrom" type="date">
+          </label>
+          <label class="range-field">
+            <span>Sampai</span>
+            <input class="control-input" id="txDateTo" type="date">
+          </label>
+          <button class="chip-button" id="txResetFilters" type="button">Reset filter</button>
+        </div>
+      </div>
+
+      <div class="filter-summary" id="txFilterSummary"></div>
+
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Kategori</th>
+                <th>Dompet</th>
+                <th class="align-right">Nominal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analyticsSection">
+      <div class="section-toolbar">
+        <div>
+          <h2>Analitik &amp; grafik</h2>
+          <p>Pantau tren saldo, arus kas bulanan, dan pos terbesar.</p>
+        </div>
+        <select class="control-input period-select" id="analyticsPeriod">
+          <option value="all">Semua waktu</option>
+          <option value="3m">3 bulan terakhir</option>
+          <option value="6m">6 bulan terakhir</option>
+          <option value="12m">12 bulan terakhir</option>
+        </select>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-icon green">↗</div>
+          <div>
+            <span>Masuk periode ini</span>
+            <strong id="anIncomeValue">Rp0</strong>
+            <small id="anTxCount">0 transaksi</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon red">↘</div>
+          <div>
+            <span>Keluar periode ini</span>
+            <strong id="anExpenseValue">Rp0</strong>
+            <small id="anTopCategory">—</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">≈</div>
+          <div>
+            <span>Arus kas bersih</span>
+            <strong id="anNetValue">Rp0</strong>
+            <small id="anSavingsRate">—</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Arus kas bulanan</h2>
+              <p>Uang masuk dibanding uang keluar</p>
+            </div>
+          </div>
+          <div id="analyticsCashflowChart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Tren saldo</h2>
+              <p>Posisi saldo di akhir tiap bulan</p>
+            </div>
+          </div>
+          <div id="analyticsBalanceChart"></div>
+        </article>
+      </div>
+
+      <div class="content-grid analytics-bottom-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Pengeluaran per kategori</h2>
+              <p>Pos pengeluaran terbesar pada periode terpilih</p>
+            </div>
+          </div>
+          <div id="analyticsExpenseChart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Pemasukan per kategori</h2>
+              <p>Sumber pemasukan pada periode terpilih</p>
+            </div>
+          </div>
+          <div id="analyticsIncomeChart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="planningSection">
+      <div class="section-toolbar">
+        <div>
+          <h2>Rencana keuangan</h2>
+          <p>Atur batas anggaran bulanan dan jadwal transaksi rutin.</p>
+        </div>
+        <div class="subtab-row">
+          <button class="subtab active" data-subtab="budgets" type="button">Anggaran</button>
+          <button class="subtab" data-subtab="recurring" type="button">Rutin / Terjadwal <em class="inline-badge" id="dueInlineBadge" hidden>0</em></button>
+        </div>
+      </div>
+
+      <div class="subtab-panel active" id="budgetsPanel">
+        <div class="budget-toolbar">
+          <label class="range-field">
+            <span>Bulan pantauan</span>
+            <input class="control-input" id="budgetMonthInput" type="month">
+          </label>
+        </div>
+        <div class="loan-summary" id="budgetSummary">
+          <div><span>Total batas anggaran</span><strong id="budgetTotalLimit">Rp0</strong></div>
+          <div><span>Sudah terpakai</span><strong id="budgetTotalSpent">Rp0</strong></div>
+          <div><span>Sisa anggaran</span><strong id="budgetTotalRemaining">Rp0</strong></div>
+        </div>
+        <div class="budget-list" id="budgetList"></div>
+      </div>
+
+      <div class="subtab-panel" id="recurringPanel">
+        <div class="recurring-list" id="recurringList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="loansSection">
+      <div class="section-toolbar">
+        <div>
+          <h2>Pinjaman</h2>
+          <p>Catat kas yang dipinjamkan maupun kas yang dipinjam.</p>
+        </div>
+      </div>
+      <div class="loan-summary">
+        <div><span>Total uang dipinjamkan</span><strong id="lentTotal">Rp0</strong></div>
+        <div><span>Total uang dipinjam</span><strong id="borrowedTotal">Rp0</strong></div>
+        <div><span>Belum lunas</span><strong id="unpaidTotal">Rp0</strong></div>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Jenis</th>
+                <th>Dompet</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th class="align-right">Sisa</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="loanTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
-</div><div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close-button" id="closeModal">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast"></div><script src="app.js"></script>
-</body></html>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="close-button" id="closeModal" type="button">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
