@@ -1,14 +1,14 @@
 {
   "title": "Kas Pondok",
-  "updated_at": "2027-01-02T16:27:11.420300+00:00",
+  "updated_at": "2027-01-02T16:27:28.164508+00:00",
   "opening_balance": 370000,
   "summary": {
-    "balance": 577500,
+    "balance": 532500,
     "income": 7068000,
-    "expense": 6860500,
-    "transaction_count": 110,
+    "expense": 6905500,
+    "transaction_count": 111,
     "income_count": 27,
-    "expense_count": 83
+    "expense_count": 84
   },
   "analytics": {
     "monthly": [
@@ -63,10 +63,10 @@
       {
         "month": "2027-01",
         "income": 0,
-        "expense": 95000,
-        "net": -95000,
-        "count": 1,
-        "end_balance": 198500
+        "expense": 140000,
+        "net": -140000,
+        "count": 2,
+        "end_balance": 153500
       },
       {
         "month": "unknown",
@@ -74,7 +74,7 @@
         "expense": 3412000,
         "net": 379000,
         "count": 39,
-        "end_balance": 577500
+        "end_balance": 532500
       }
     ],
     "expense_categories": [
@@ -90,8 +90,8 @@
       },
       {
         "category": "Pemeliharaan",
-        "amount": 95000,
-        "count": 1
+        "amount": 140000,
+        "count": 2
       }
     ],
     "income_categories": [
@@ -103,6 +103,13 @@
     ]
   },
   "transactions": [
+    {
+      "date": "2027-01-02",
+      "type": "expense",
+      "amount": 45000,
+      "category": "Pemeliharaan",
+      "note": "Driver 504"
+    },
     {
       "date": "2027-01-02",
       "type": "expense",
