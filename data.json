@@ -1,14 +1,14 @@
 {
   "title": "Kas Pondok",
-  "updated_at": "2027-01-02T16:28:15.284724+00:00",
+  "updated_at": "2027-01-02T16:28:31.538981+00:00",
   "opening_balance": 370000,
   "summary": {
-    "balance": 397500,
+    "balance": 182500,
     "income": 7068000,
-    "expense": 7040500,
-    "transaction_count": 114,
+    "expense": 7255500,
+    "transaction_count": 115,
     "income_count": 27,
-    "expense_count": 87
+    "expense_count": 88
   },
   "analytics": {
     "monthly": [
@@ -63,10 +63,10 @@
       {
         "month": "2027-01",
         "income": 0,
-        "expense": 275000,
-        "net": -275000,
-        "count": 5,
-        "end_balance": 18500
+        "expense": 490000,
+        "net": -490000,
+        "count": 6,
+        "end_balance": -196500
       },
       {
         "month": "unknown",
@@ -74,7 +74,7 @@
         "expense": 3412000,
         "net": 379000,
         "count": 39,
-        "end_balance": 397500
+        "end_balance": 182500
       }
     ],
     "expense_categories": [
@@ -90,8 +90,8 @@
       },
       {
         "category": "Pemeliharaan",
-        "amount": 275000,
-        "count": 5
+        "amount": 490000,
+        "count": 6
       }
     ],
     "income_categories": [
@@ -103,6 +103,13 @@
     ]
   },
   "transactions": [
+    {
+      "date": "2027-01-02",
+      "type": "expense",
+      "amount": 215000,
+      "category": "Pemeliharaan",
+      "note": "Servis sepiker"
+    },
     {
       "date": "2027-01-02",
       "type": "expense",
